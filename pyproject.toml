@@ -1,0 +1,39 @@
+[project]
+name = "ai-assembly"
+version = "0.1.0"
+description = "AI 參數化機構組立系統 — 自然語言需求 → 選型定尺寸 → 約束求解裝配 → 程式化驗證 → STEP + BOM"
+requires-python = ">=3.11"
+dependencies = [
+    "cadquery>=2.4",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+# 不做成可安裝套件，直接把專案根目錄放進 sys.path
+pythonpath = ["."]
+testpaths = ["core/tests", "library/tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 90
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "C4", "RUF"]
+ignore = [
+    # 模組的 params / mates / keywords 是宣告式的規格表，
+    # ModuleBase 已把它們標注為 ClassVar，子類別不必再重複一次
+    "RUF012",
+    # 測試資料用 dict(size=40.0, ...) 比字串鍵字面值好讀
+    "C408",
+    # 全形標點（，、（）——）會被判為 ambiguous unicode，
+    # 但本專案的說明文字就是中文，這不是問題
+    "RUF001",
+    "RUF002",
+    "RUF003",
+    # MateType 依架構文件寫成 (str, Enum)，不改用 StrEnum
+    "UP042",
+]
